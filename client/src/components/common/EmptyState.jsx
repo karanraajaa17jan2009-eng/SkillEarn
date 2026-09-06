@@ -1,0 +1,1 @@
+export default function EmptyState({ title, message, action }) { return <div className="rounded-3xl bg-white p-10 text-center ring-1 ring-ink/5"><h2 className="font-display text-2xl font-black">{title}</h2><p className="mx-auto mt-2 max-w-md text-ink/55">{message}</p>{action}</div>; }

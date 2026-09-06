@@ -1,0 +1,11 @@
+import { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { resendOtp, verifyEmail } from '../api/authApi';
+import { AuthFrame } from './LoginPage';
+
+export default function VerifyEmailPage() {
+  const [params] = useSearchParams(); const email = params.get('email') || ''; const [otp, setOtp] = useState(''); const [message, setMessage] = useState(''); const [error, setError] = useState(''); const navigate = useNavigate();
+  async function submit(event) { event.preventDefault(); setError(''); try { await verifyEmail({ email, otp }); setMessage('Email verified. You can now log in.'); } catch (requestError) { setError(requestError.response?.data?.message || 'That code is not valid'); } }
+  async function resend() { setError(''); try { const response = await resendOtp({ email }); setMessage(response.data.message); } catch (requestError) { setError(requestError.response?.data?.message || 'Unable to resend code'); } }
+  return <AuthFrame eyebrow="One last step" title="Verify your email."><form onSubmit={submit} className="space-y-5"><p className="text-sm leading-6 text-ink/60">We sent a six-digit code to <strong className="text-ink">{email}</strong>. It expires in 10 minutes.</p><label className="block text-sm font-bold">Verification code<input required inputMode="numeric" pattern="[0-9]{6}" maxLength="6" value={otp} onChange={(event) => setOtp(event.target.value)} className="mt-2 w-full rounded-2xl border border-ink/10 bg-paper px-4 py-3 text-center text-2xl tracking-[0.4em] outline-none focus:border-flame" /></label>{message && <p className="rounded-2xl bg-green-50 px-4 py-3 text-sm font-bold text-green-700">{message}</p>}{error && <p className="rounded-2xl bg-flame/10 px-4 py-3 text-sm font-bold text-flame">{error}</p>}<button className="w-full rounded-full bg-flame px-5 py-3 font-bold text-white">Verify email</button><div className="flex justify-between text-sm font-bold"><button type="button" onClick={resend}>Resend code</button>{message && <button type="button" onClick={() => navigate('/login')} className="text-flame">Go to login</button>}</div><Link to="/login" className="block text-center text-sm text-ink/60">Back to login</Link></form></AuthFrame>;
+}

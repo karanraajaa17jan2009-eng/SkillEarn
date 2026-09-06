@@ -1,0 +1,1 @@
+export default function InvoiceCard({ transaction }) { if (!transaction.invoiceUrl) return null; const base = import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://localhost:5000'; return <a href={`${base}${transaction.invoiceUrl}`} target="_blank" rel="noreferrer" className="rounded-full border border-ink/15 px-4 py-2 text-sm font-bold">Download invoice</a>; }

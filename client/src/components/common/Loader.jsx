@@ -1,0 +1,1 @@
+export default function Loader({ label = 'Loading' }) { return <div role="status" aria-live="polite" className="grid min-h-[12rem] place-items-center p-8"><div className="flex items-center gap-3 text-sm font-bold text-ink/55"><span className="h-3 w-3 animate-pulse rounded-full bg-flame" />{label}</div></div>; }
